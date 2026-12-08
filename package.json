@@ -1,0 +1,27 @@
+{
+  "name": "jumla",
+  "version": "1.0.0",
+  "description": "Learn Arabic one swipe at a time",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whoismsahil/Jumla.git"
+  },
+  "keywords": [
+    "arabic",
+    "learning",
+    "education"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/whoismsahil/Jumla/issues"
+  },
+  "homepage": "https://github.com/whoismsahil/Jumla#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
