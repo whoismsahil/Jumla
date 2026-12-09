@@ -1,4 +1,4 @@
-import { useStoreVersion, getS, setDialect, setFront, toggleSetting, resetProgress } from "../lib/store.js";
+import { useStoreVersion, getS, setDialect, setFront, setAppearance, toggleSetting, resetProgress } from "../lib/store.js";
 import { order, allIds } from "../lib/data.js";
 import { useTheme } from "../hooks/useTheme.js";
 import { showToast } from "../lib/toast.js";
@@ -10,10 +10,11 @@ export default function Settings() {
   const S = getS();
   const dl = S.settings.dialect;
   const fr = S.settings.front;
+  const mode = S.settings.appearance;
 
   function onDialect(d) {
     setDialect(d);
-    showToast(d === "eg" ? "Switched to Egyptian Arabic" : "Switched to Standard Arabic (MSA)");
+    showToast(d === "eg" ? "Switched to Egyptian Arabic" : "Switched to Standard Arabic");
   }
 
   function onReset() {
@@ -26,19 +27,21 @@ export default function Settings() {
     <>
       <div className="screen fade-in">
         <div className="h1">Settings</div>
+
         <div className="sec-title">Which Arabic?</div>
         <div className="choice">
           <button className={dl === "msa" ? "on" : ""} onClick={() => onDialect("msa")}>
             <span className="ar">فُصْحَى</span>
             <div className="t">Standard (MSA)</div>
-            <div className="d">News, books, formal Arabic — understood everywhere</div>
+            <div className="d">News, books and formal Arabic</div>
           </button>
           <button className={dl === "eg" ? "on" : ""} onClick={() => onDialect("eg")}>
             <span className="ar">مَصْرِي</span>
             <div className="t">Egyptian</div>
-            <div className="d">Everyday spoken Arabic of Egypt, films and songs</div>
+            <div className="d">Everyday spoken Arabic</div>
           </button>
         </div>
+
         <div className="sec-title">Cards</div>
         <div className="choice">
           <button className={fr === "ar" ? "on" : ""} onClick={() => setFront("ar")}>
@@ -58,6 +61,22 @@ export default function Settings() {
             </span>
             <span className={`switch ${S.settings.translit ? "on" : ""}`} />
           </button>
+        </div>
+
+        <div className="sec-title">Appearance</div>
+        <div className="choice">
+          <button className={mode === "light" ? "on" : ""} onClick={() => setAppearance("light")}>
+            <div className="t">☀️ Light</div>
+            <div className="d">Default</div>
+          </button>
+          <button className={mode === "dark" ? "on" : ""} onClick={() => setAppearance("dark")}>
+            <div className="t">🌙 Dark</div>
+            <div className="d">Easier at night</div>
+          </button>
+        </div>
+
+        <div className="sec-title">Data</div>
+        <div className="tile list">
           <button className="item danger" onClick={onReset}>
             <span>
               <div className="t">Reset progress</div>
@@ -65,6 +84,8 @@ export default function Settings() {
             </span>
           </button>
         </div>
+
+        <div className="sec-title">About</div>
         <div className="tile about">
           <img src="/assets/icon-512.png" alt="" />
           <span>
@@ -72,14 +93,12 @@ export default function Settings() {
               Jumla<span className="ar">جُمْلَة</span>
             </div>
             <div className="d">
-              "Jumla" means <b>sentence</b> — from the root <span className="ar">ج م ل</span> — the same letters as <span className="ar">جَمِيل</span>{" "}
-              beautiful.
+              "Jumla" means <b>sentence</b>, from the root <span className="ar">ج م ل</span>, same letters as <span className="ar">جَمِيل</span> beautiful.
             </div>
           </span>
         </div>
         <p className="small" style={{ marginTop: 16, lineHeight: 1.6 }}>
-          You're learning <b>{dl === "eg" ? "Egyptian Arabic" : "Modern Standard Arabic"}</b> · {order().length} lessons · {allIds().length} cards. Your
-          progress is stored in this browser.
+          {dl === "eg" ? "Egyptian Arabic" : "Modern Standard Arabic"} · {order().length} lessons · {allIds().length} cards · stored in this browser.
         </p>
       </div>
       <Tabs active="settings" />

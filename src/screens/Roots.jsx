@@ -19,8 +19,7 @@ export default function Roots() {
           <div className="kicker">Word roots · الجُذُور</div>
           <div className="h1">One root, many words</div>
           <p>
-            Almost every Arabic word is built from a <b>3‑letter root</b> that carries a meaning. Learn the root once and you can guess whole families of
-            words.
+            Most Arabic words share a <b>3-letter root</b>. Learn it once, recognize the whole family.
           </p>
           <div className="root-demo">
             <div className="rd-root">
@@ -48,35 +47,35 @@ export default function Roots() {
           <div className="pat-row">
             <span className="ar">فَاعِل</span>
             <span>
-              <b>doer</b> — the one who does it
+              <b>doer:</b> the one who does it
             </span>
           </div>
           <div className="pat-row">
             <span className="ar">مَفْعُول</span>
             <span>
-              <b>done-to</b> — the thing it's done to
+              <b>done-to:</b> the thing done to
             </span>
           </div>
           <div className="pat-row">
             <span className="ar">مَفْعَل</span>
             <span>
-              <b>place</b> — where it happens
+              <b>place:</b> where it happens
             </span>
           </div>
           <div className="pat-row">
             <span className="ar">مِفْعَال</span>
             <span>
-              <b>tool</b> — what you do it with
+              <b>tool:</b> what you do it with
             </span>
           </div>
           <div className="pat-row">
             <span className="ar">أَفْعَل</span>
             <span>
-              <b>comparative</b> — bigger, better…
+              <b>comparative:</b> bigger, better
             </span>
           </div>
           <p className="small" style={{ marginTop: 8, lineHeight: 1.5 }}>
-            ف ع ل stand in for the three root letters.
+            ف ع ل stand for the three root letters.
           </p>
         </div>
         <div className="row" style={{ marginTop: 20 }}>

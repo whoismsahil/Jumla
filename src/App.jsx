@@ -1,4 +1,6 @@
+import { useLayoutEffect } from "react";
 import { useRoute } from "./hooks/useRoute.js";
+import { useStoreVersion, getS } from "./lib/store.js";
 import Home from "./screens/Home.jsx";
 import Unit from "./screens/Unit.jsx";
 import Deck from "./screens/Deck.jsx";
@@ -10,7 +12,13 @@ import Settings from "./screens/Settings.jsx";
 import Toast from "./components/Toast.jsx";
 
 export default function App() {
+  useStoreVersion();
   const { view, arg } = useRoute();
+  const mode = getS().settings.appearance;
+
+  useLayoutEffect(() => {
+    document.body.dataset.mode = mode;
+  }, [mode]);
 
   let screen;
   switch (view) {

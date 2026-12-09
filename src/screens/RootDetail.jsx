@@ -37,12 +37,11 @@ export default function RootDetail({ k }) {
             </span>
           ))}
         </div>
-        <div className="kicker">Root meaning</div>
+        <div className="kicker">Roots · meaning</div>
         <div className="h1">{r.m}</div>
       </div>
       <p className="blk-p" style={{ marginTop: 14 }}>
-        Every word below contains the letters <span className="ar" style={{ whiteSpace: "nowrap" }}>{r.l}</span> in the same order. The extra letters around
-        them (the pattern) tell you <i>what kind</i> of word it is.
+        Every word below shares <span className="ar" style={{ whiteSpace: "nowrap" }}>{r.l}</span> in order. The extra letters, the pattern, show <i>what kind</i> of word it is.
       </p>
       <div className="word-list">
         {r.w.map((w, i) => (

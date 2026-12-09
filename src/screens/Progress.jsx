@@ -119,7 +119,7 @@ export default function Progress() {
             ))}
           </div>
           <p className="small" style={{ marginTop: 12, lineHeight: 1.5 }}>
-            Every right swipe pushes a card further out — 1 day up to 5 weeks. A left swipe sends it back to "Again".
+            Right swipe moves a card further out. Left swipe sends it back to Again.
           </p>
         </div>
       </div>

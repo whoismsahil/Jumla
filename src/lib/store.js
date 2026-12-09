@@ -12,7 +12,7 @@ const defaults = () => ({
   days: {},
   xp: 0,
   ui: {},
-  settings: { translit: true, front: "ar", dialect: "msa" },
+  settings: { translit: true, front: "ar", dialect: "msa", appearance: "light" },
 });
 
 let S;
@@ -71,6 +71,10 @@ export function setDialect(d) {
 }
 export function setFront(f) {
   S.settings.front = f;
+  commit();
+}
+export function setAppearance(mode) {
+  S.settings.appearance = mode;
   commit();
 }
 export function toggleSetting(key) {
