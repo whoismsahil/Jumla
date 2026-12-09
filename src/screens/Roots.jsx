@@ -16,8 +16,7 @@ export default function Roots() {
       <div className="screen fade-in">
         <StatsBar title="Roots" />
         <div className="roots-hero">
-          <div className="kicker">Word roots · الجُذُور</div>
-          <div className="h1">One root, many words</div>
+          <div className="h1" style={{ marginTop: 10 }}>One root, many words</div>
           <p>
             Most Arabic words share a <b>3-letter root</b>. Learn it once, recognize the whole family.
           </p>
