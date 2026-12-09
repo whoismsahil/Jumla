@@ -2,7 +2,7 @@
  * Egyptian track: the card FRONT is Egyptian Arabic; the 4th slot holds the
  * MSA equivalent (shown under the "altLabel" heading on the card back).
  */
-(window.CURRICULUM = window.CURRICULUM || []).push({
+export default {
   id: "egyptian",
   name: "Egyptian Arabic",
   ar: "مَصْرِي",
@@ -202,4 +202,4 @@
       ]
     }
   ]
-});
+};

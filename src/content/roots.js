@@ -6,7 +6,7 @@
  * Pattern labels are shown as small pills: verb · noun · doer · done-to · place ·
  * action · plural · adjective · comparative · tool · Form II … Form X.
  */
-window.ROOTS = [
+export default [
   { k: "ktb", l: "ك ت ب", m: "writing", w: [
     ["كَتَبَ", "kataba", "he wrote", "verb"],
     ["كِتَاب", "kitāb", "book", "noun"],

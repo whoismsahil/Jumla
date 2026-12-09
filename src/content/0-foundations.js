@@ -12,7 +12,7 @@
  *
  * Card tuple: [arabic, transliteration, english, egyptian?, note?]
  */
-(window.CURRICULUM = window.CURRICULUM || []).push({
+export default {
   id: "foundations",
   name: "Foundations",
   ar: "الأَسَاس",
@@ -345,4 +345,4 @@
       ]
     }
   ]
-});
+};

@@ -6,27 +6,19 @@
   <meta name="theme-color" content="#121212" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>Jumla · جُمْلَة — Learn Arabic</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Jumla" />
+  <title>Jumla · جُمْلَة — Learn Arabic</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=17" />
-</head>
-<body>
-  <div id="app" class="app"></div>
-  <div id="toast" class="toast" hidden></div>
-  <script src="js/content/0-foundations.js?v=17"></script>
-  <script src="js/content/1-beginner.js?v=17"></script>
-  <script src="js/content/2-intermediate.js?v=17"></script>
-  <script src="js/content/3-advanced.js?v=17"></script>
-  <script src="js/content/4-egyptian.js?v=17"></script>
-  <script src="js/content/roots.js?v=17"></script>
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="js/app.js?v=17"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

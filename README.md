@@ -56,4 +56,4 @@ Jumla has **94 root families** (433 words), each word tagged with its pattern: d
 
 ---
 
-<p align="center">Plain HTML, CSS & JavaScript · Arabic set in Noto Sans Arabic</p>
+<p align="center">React + Vite · Arabic set in Noto Sans Arabic</p>

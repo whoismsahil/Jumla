@@ -108,7 +108,7 @@ button.tile:active { transform: translateY(2px); }
 /* --- header: wordmark + streak only -------------------------------------- */
 .stats-bar { display: flex; align-items: center; justify-content: space-between; height: 48px; }
 .wordmark { display: block; height: 30px; width: 46px; padding: 0;
-  background: var(--brand); -webkit-mask: url(../assets/wordmark.png) left center / contain no-repeat; mask: url(../assets/wordmark.png) left center / contain no-repeat; }
+  background: var(--brand); -webkit-mask: url(/assets/wordmark.png) left center / contain no-repeat; mask: url(/assets/wordmark.png) left center / contain no-repeat; }
 .wordmark img { display: none; }
 .stat-chip { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--surface); font-weight: 900; font-size: 15px; }
 .stat-chip .e { font-size: 16px; line-height: 1; }

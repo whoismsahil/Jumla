@@ -1,4 +1,4 @@
-(window.CURRICULUM = window.CURRICULUM || []).push({
+export default {
   id: "advanced",
   name: "Advanced",
   ar: "مُتَقَدِّم",
@@ -445,4 +445,4 @@
       ]
     }
   ]
-});
+};

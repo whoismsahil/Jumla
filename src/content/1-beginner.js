@@ -1,4 +1,4 @@
-(window.CURRICULUM = window.CURRICULUM || []).push({
+export default {
   id: "beginner",
   name: "Beginner",
   ar: "مُبْتَدِئ",
@@ -530,4 +530,4 @@
       ]
     }
   ]
-});
+};
