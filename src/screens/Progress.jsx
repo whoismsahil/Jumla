@@ -33,8 +33,7 @@ export default function Progress() {
   return (
     <>
       <div className="screen fade-in">
-        <StatsBar />
-        <div className="h1" style={{ marginTop: 10 }}>Progress</div>
+        <StatsBar title="Progress" />
         <div className="grid2">
           <div className="tile stat-tile">
             <span className="e">🔥</span>

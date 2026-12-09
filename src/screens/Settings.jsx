@@ -27,8 +27,7 @@ export default function Settings() {
   return (
     <>
       <div className="screen fade-in">
-        <StatsBar />
-        <div className="h1" style={{ marginTop: 10 }}>Settings</div>
+        <StatsBar title="Settings" />
 
         <div className="sec-title">Which Arabic?</div>
         <div className="choice">
