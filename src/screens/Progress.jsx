@@ -2,6 +2,7 @@ import { useStoreVersion, getS, setUiLevel } from "../lib/store.js";
 import { allIds, dayKey, streak, totalLearned, unitsDone, order, levels, levelIds, learnedIn, GLYPH } from "../lib/data.js";
 import { useTheme } from "../hooks/useTheme.js";
 import { pct, go } from "../lib/utils.jsx";
+import StatsBar from "../components/StatsBar.jsx";
 import Tabs from "../components/Tabs.jsx";
 
 const COL_NAME = ["New", "Again", "1d", "3d", "1w", "16d", "5w"];
@@ -32,7 +33,8 @@ export default function Progress() {
   return (
     <>
       <div className="screen fade-in">
-        <div className="h1">Progress</div>
+        <StatsBar />
+        <div className="h1" style={{ marginTop: 10 }}>Progress</div>
         <div className="grid2">
           <div className="tile stat-tile">
             <span className="e">🔥</span>

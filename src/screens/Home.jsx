@@ -25,8 +25,7 @@ export default function Home() {
   return (
     <>
       <div className="screen fade-in">
-        <StatsBar />
-        <div className="kicker" style={{ marginTop: 10 }}>Learn</div>
+        <StatsBar title="Learn" />
         <div className="levels">
           {lvls.map((x) => (
             <button key={x.id} className={`lv-chip t-${x.id} ${x.id === lvId ? "on" : ""}`} onClick={() => setUiLevel(x.id)}>

@@ -14,7 +14,7 @@ export default function Roots() {
   return (
     <>
       <div className="screen fade-in">
-        <StatsBar />
+        <StatsBar title="Roots" />
         <div className="roots-hero">
           <div className="kicker">Word roots · الجُذُور</div>
           <div className="h1">One root, many words</div>

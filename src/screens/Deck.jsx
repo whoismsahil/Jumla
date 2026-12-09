@@ -84,8 +84,7 @@ function EmptyReview() {
   return (
     <>
       <div className="screen fade-in">
-        <StatsBar />
-        <div className="kicker" style={{ marginTop: 10 }}>Review</div>
+        <StatsBar title="Review" />
         <div className="done-hero">
           <div style={{ fontSize: 72 }}>🎉</div>
           <div className="h1" style={{ marginTop: 8 }}>

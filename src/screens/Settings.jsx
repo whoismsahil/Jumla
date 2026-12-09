@@ -2,6 +2,7 @@ import { useStoreVersion, getS, setDialect, setFront, setAppearance, toggleSetti
 import { order, allIds } from "../lib/data.js";
 import { useTheme } from "../hooks/useTheme.js";
 import { showToast } from "../lib/toast.js";
+import StatsBar from "../components/StatsBar.jsx";
 import Tabs from "../components/Tabs.jsx";
 
 export default function Settings() {
@@ -26,7 +27,8 @@ export default function Settings() {
   return (
     <>
       <div className="screen fade-in">
-        <div className="h1">Settings</div>
+        <StatsBar />
+        <div className="h1" style={{ marginTop: 10 }}>Settings</div>
 
         <div className="sec-title">Which Arabic?</div>
         <div className="choice">
