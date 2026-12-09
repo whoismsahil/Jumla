@@ -155,9 +155,7 @@
     const s = streak();
     return `<header class="stats-bar">
       <button class="wordmark" data-go="#/" aria-label="Jumla home"><img src="assets/wordmark.png" alt="Jumla · جملة"></button>
-      <span class="stat-chip fire ${s ? "" : "dim"}" title="Day streak"><span class="e">🔥</span>${s}</span>
-      <span class="stat-chip xp" title="Total XP"><span class="e">⭐</span>${S.xp}</span>
-      <span class="stat-chip words" title="Words learned"><span class="e">📚</span>${totalLearned()}</span>
+      <button class="stat-chip fire ${s ? "" : "dim"}" data-go="#/progress" aria-label="${s} day streak"><span class="e">🔥</span>${s}</button>
     </header>`;
   }
 
@@ -183,7 +181,6 @@
       else if (next) { cls += " next"; inner = I.star; }
       else if (ln) { cls += " part"; style = `--p:${pct(ln, u.ids.length)}`; inner = `<span>${pct(ln, u.ids.length)}%</span>`; }
       return `<div class="node-wrap" style="transform:translateX(${OFF[i % OFF.length]}px)">
-        ${next ? `<span class="bubble">${ln ? "Continue" : "Start"}</span>` : ""}
         <button class="${cls}" style="${style}" data-go="#/unit/${u.id}" aria-label="${esc(u.title)}">${inner}</button>
         <div class="node-label">${esc(u.title)}</div>
       </div>`;
@@ -192,14 +189,17 @@
     $app.innerHTML = `<div class="screen fade-in">
       ${statsBar()}
       <div class="levels">${lvls.map((x) => `<button class="lv-chip t-${x.id} ${x.id === lvId ? "on" : ""}" data-level="${x.id}">${x.name}</button>`).join("")}</div>
-      <div class="banner">
-        <div class="kicker">${esc(l.code)} · ${l.units.length} lessons</div>
-        <div class="ar">${l.ar}</div>
-        <div class="t">${esc(l.tagline)}</div>
-        <div class="bar"><i style="width:${pct(learned, ids.length)}%"></i></div>
-      </div>
+      <section class="banner">
+        <div class="top">
+          <div><div class="kicker">${esc(l.code)} · ${l.units.length} lessons</div><div class="h1">${esc(l.name)}</div></div>
+          <span class="ar">${l.ar}</span>
+        </div>
+        <p class="t">${esc(l.tagline)}</p>
+        <div class="meter"><div class="bar"><i style="width:${pct(learned, ids.length)}%"></i></div><span class="small">${learned}/${ids.length} words</span></div>
+        ${nextHere ? `<button class="btn" data-go="#/unit/${nextHere.id}">${learnedIn(nextHere.ids) ? "Continue" : "Start"} · ${esc(nextHere.title)}</button>` : `<button class="btn ghost" data-deck="review">Level complete · Review</button>`}
+      </section>
       ${due ? `<button class="tile review-card" data-go="#/deck/review"><span class="ic">🔁</span>
-        <span><div class="h2" style="font-size:17px">Review time</div><div class="small">Cards your memory is about to drop</div></span><span class="n">${due}</span></button>` : ""}
+        <span><div class="h3">Review time</div><div class="small">Cards your memory is about to drop</div></span><span class="n">${due}</span></button>` : ""}
       <div class="path">${nodes}</div>
     </div>${tabs("home")}`;
   }
@@ -228,7 +228,7 @@
         </div>
       </div>
       <div class="tile panel patterns">
-        <span class="h2" style="font-size:17px">Patterns to spot</span>
+        <span class="h3">Patterns to spot</span>
         <div class="pat-row"><span class="ar">فَاعِل</span><span><b>doer</b> — the one who does it</span></div>
         <div class="pat-row"><span class="ar">مَفْعُول</span><span><b>done-to</b> — the thing it's done to</span></div>
         <div class="pat-row"><span class="ar">مَفْعَل</span><span><b>place</b> — where it happens</span></div>
@@ -236,7 +236,7 @@
         <div class="pat-row"><span class="ar">أَفْعَل</span><span><b>comparative</b> — bigger, better…</span></div>
         <p class="small" style="margin-top:8px;line-height:1.5">ف ع ل stand in for the three root letters.</p>
       </div>
-      <div class="row" style="margin-top:20px"><span class="h2" style="font-size:18px">${ROOTS.length} root families</span><span class="small">${met} met so far</span></div>
+      <div class="row" style="margin-top:20px"><span class="h2">${ROOTS.length} root families</span><span class="small">${met} met so far</span></div>
       <div class="roots-grid">${list.map(({ r, k }) => `<button class="root-tile ${k ? "met" : ""}" data-go="#/root/${r.k}">
         <span class="ar">${r.l}</span><span class="m">${esc(r.m)}</span>
         <span class="bar thin"><i style="width:${pct(k, r.w.length)}%"></i></span><span class="cnt">${k}/${r.w.length} words</span></button>`).join("")}</div>
@@ -532,17 +532,17 @@
         <div class="tile stat-tile"><span class="e">🏁</span><span><b>${unitsDone()}/${order().length}</b><span>lessons done</span></span></div>
       </div>
       <div class="tile panel">
-        <div class="row"><span class="h2" style="font-size:17px">Last 3 weeks</span><span class="small">cards per day</span></div>
+        <div class="row"><span class="h3">Last 3 weeks</span><span class="small">cards per day</span></div>
         <div class="chart">${days.map((n) => `<i class="${n ? "" : "zero"}" style="height:${Math.max(6, (n / max) * 100)}%"></i>`).join("")}</div>
       </div>
       <div class="tile panel">
-        <span class="h2" style="font-size:17px">Levels</span>
+        <span class="h3">Levels</span>
         ${levels().map((l) => { const li = levelIds(l.id); const ln = learnedIn(li); return `<button class="lv-row t-${l.id}" data-level-go="${l.id}">
           <span class="badge-ar">${GLYPH[l.id]}</span><span><div class="n">${l.name}</div><div class="bar thin"><i style="width:${pct(ln, li.length)}%"></i></div></span>
           <span class="small">${ln}/${li.length}</span></button>`; }).join("")}
       </div>
       <div class="tile panel">
-        <div class="row"><span class="h2" style="font-size:17px">Memory strength</span><span class="small">next review in…</span></div>
+        <div class="row"><span class="h3">Memory strength</span><span class="small">next review in…</span></div>
         <div class="boxes">${cols.map((n, i) => `<div><b>${n}</b><i style="height:${Math.max(6, (n / cmax) * 70)}%"></i><span>${colName[i]}</span></div>`).join("")}</div>
         <p class="small" style="margin-top:12px;line-height:1.5">Every right swipe pushes a card further out — 1 day up to 5 weeks. A left swipe sends it back to "Again".</p>
       </div>
